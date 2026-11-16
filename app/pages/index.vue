@@ -1,6 +1,9 @@
 <script setup lang="ts">
 import { ALL_CATEGORY } from '~/composables/useGames'
 
+/** 大廳有遊戲介紹和「關於這裡」的文字，可以放廣告（見 types/page-meta.d.ts） */
+definePageMeta({ ads: true })
+
 const {
   games,
   pinned,
@@ -13,7 +16,13 @@ const {
   filteredGames,
 } = useGames()
 
-useHead({ title: 'Han Game 遊戲大廳' })
+useHead({
+  title: 'Han Game 遊戲大廳',
+  link: [{ rel: 'canonical', href: 'https://han0717-game.github.io/' }],
+})
+
+/** 有寫攻略的遊戲（「關於這裡」區塊列出連結，搜尋引擎和 AdSense 審查才找得到攻略頁） */
+const guides = games.filter((g) => g.guide)
 
 // ---------- 遊戲介紹視窗：網址 /?{id} 就打開該遊戲 ----------
 const route = useRoute()
@@ -83,6 +92,34 @@ function resetFilter() {
           遊戲
         </p>
         <button type="button" class="games__reset" @click="resetFilter">清除篩選</button>
+      </div>
+    </section>
+
+    <section class="intro" aria-labelledby="intro-title">
+      <div class="intro__text">
+        <h2 id="intro-title" class="intro__title">關於這裡</h2>
+        <p>
+          Han Game 收錄 Han 製作的原創網頁小遊戲。每款遊戲都直接在瀏覽器裡執行，手機和電腦都能玩，不用下載、不用註冊，一局通常只要一分鐘左右。
+        </p>
+        <p>
+          遊戲題材取自台灣街頭的日常風景，用一點黑色幽默把熟悉的場景變成小挑戰。第一次玩不知道怎麼拿高分？每款遊戲都有一篇玩法與攻略，整理了規則、計分方式和進階訣竅。
+        </p>
+        <NuxtLink to="/about/" class="intro__more">更多關於 Han Game →</NuxtLink>
+      </div>
+
+      <div v-if="guides.length" class="intro__guides">
+        <h3 class="intro__guides-title">玩法與攻略</h3>
+        <ul>
+          <li v-for="g in guides" :key="g.id">
+            <NuxtLink :to="`/games/${g.id}/`" class="intro__guide" :style="{ '--accent': g.accent }">
+              <span class="intro__guide-name">
+                {{ g.title }}
+                <small v-if="g.subtitle">{{ g.subtitle }}</small>
+              </span>
+              <span class="intro__guide-cta">看攻略 →</span>
+            </NuxtLink>
+          </li>
+        </ul>
       </div>
     </section>
 
@@ -205,6 +242,102 @@ function resetFilter() {
       border-color: $c-primary;
       color: $c-primary;
     }
+  }
+}
+
+// ---------- 關於這裡 + 攻略連結 ----------
+.intro {
+  @include container;
+  display: grid;
+  gap: 24px;
+  margin-top: 72px;
+
+  @include up(md) {
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    gap: 48px;
+    align-items: start;
+  }
+
+  &__text {
+    display: grid;
+    gap: 12px;
+    font-size: 15px;
+    line-height: 1.85;
+    color: $c-text-muted;
+  }
+
+  &__title {
+    font-size: clamp(20px, 3vw, 24px);
+    font-weight: 900;
+    line-height: 1.3;
+    color: $c-text;
+  }
+
+  &__more {
+    justify-self: start;
+    font-size: 14px;
+    color: $c-primary;
+    @include focus-ring;
+
+    @include hover {
+      color: $c-primary-hover;
+    }
+  }
+
+  &__guides {
+    padding: 20px;
+    border: 1px solid $c-border;
+    border-radius: $radius-md;
+    background: $c-surface-1;
+
+    ul {
+      display: grid;
+      gap: 8px;
+      margin-top: 12px;
+    }
+  }
+
+  &__guides-title {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: $c-text-dim;
+  }
+
+  &__guide {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 14px;
+    border: 1px solid $c-border;
+    border-radius: $radius-sm;
+    background: $c-surface-2;
+    transition: border-color 0.2s;
+    @include focus-ring;
+
+    @include hover {
+      border-color: color-mix(in srgb, var(--accent) 60%, transparent);
+    }
+  }
+
+  &__guide-name {
+    min-width: 0;
+    font-weight: 700;
+    color: $c-text;
+
+    small {
+      margin-left: 6px;
+      font-size: 13px;
+      font-weight: 500;
+      color: color-mix(in srgb, var(--accent) 85%, #fff);
+    }
+  }
+
+  &__guide-cta {
+    flex-shrink: 0;
+    font-size: 13px;
+    color: $c-text-muted;
   }
 }
 

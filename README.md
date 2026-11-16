@@ -29,6 +29,17 @@ npm run typecheck  # TypeScript 型別檢查
 | `badge` | `new`、`hot`、`update`（可省略） |
 | `pinned` | 置頂：`true` 會放在最上方主打區（只顯示一款，取第一個置頂且 `live` 的；都沒設定就用第一款 `live` 的） |
 | `accent` | 遊戲代表色，例如 `#f6c27a` |
+| `releasedAt` | 上架日期 `YYYY-MM-DD`（可省略） |
+| `guide` | 玩法與攻略頁 `/games/{id}/` 的內容：`intro`（開場段落）、`sections`（標題 + 文字 / 條列 / 表格）、`faq`。有填才會產生攻略頁 |
+
+**每款新遊戲都要寫 `guide`**：攻略頁是網站上主要的原創文字內容，AdSense 審查看的就是這些。只有一張卡片、一句介紹的遊戲，對 Google 來說是「缺乏價值的內容」。
+
+## Google 廣告（AdSense）規則
+
+- 廣告預設**不放**，頁面要寫 `definePageMeta({ ads: true })` 才會放（目前：大廳首頁、遊戲攻略頁）。沒有原創內容的頁面（隱私權政策、關於、錯誤頁）不要開。
+- 遊戲本體（`/trueHobo/1/` 等）整個畫在 canvas 上，Google 讀不到內容，**不要放廣告**。
+- 「請關閉廣告阻擋器」鎖定畫面由 `app/app.config.ts` 的 `adsense.adBlockWall` 控制，目前關閉（原因寫在設定旁）。
+- `/sitemap.xml` 在 `npm run generate` 時依 `games.json` 自動產生；新增其他頁面時，記得加進 `server/routes/sitemap.xml.ts` 的 `PAGES`。
 
 ## 遊戲介紹視窗
 

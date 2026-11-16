@@ -122,6 +122,10 @@ onBeforeUnmount(() => {
             {{ shared ? '已複製連結' : '分享' }}
           </button>
         </div>
+
+        <NuxtLink v-if="game.guide" :to="`/games/${game.id}/`" class="modal__guide">
+          看完整玩法與攻略 →
+        </NuxtLink>
       </div>
     </article>
   </dialog>
@@ -341,6 +345,19 @@ onBeforeUnmount(() => {
   &__play {
     @include up(md) {
       min-width: 200px;
+    }
+  }
+
+  &__guide {
+    align-self: flex-start;
+    font-size: 14px;
+    color: color-mix(in srgb, var(--accent) 85%, #fff);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    @include focus-ring;
+
+    @include hover {
+      color: $c-text;
     }
   }
 }

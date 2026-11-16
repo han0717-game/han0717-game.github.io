@@ -12,5 +12,14 @@ export default defineAppConfig({
       /** 放不下時（手機）改用這個尺寸 */
       mobile: { width: 320, height: 50 },
     },
+
+    /**
+     * 偵測到廣告阻擋器時，整個網站換成「請關閉廣告阻擋器」畫面（components/AdBlockWall.vue）
+     * 先關閉：Google 的爬蟲常常不載入廣告程式（Search Console 網址檢查常見 adsbygoogle.js 載入失敗），
+     * 這時會被誤判成「有開廣告阻擋器」，Google 審查、搜尋引擎看到的就是這個提示畫面而不是網站內容，
+     * 而 AdSense 不允許在「用於警示等行為目的」的畫面放廣告
+     * AdSense 審查通過後，建議改用 AdSense 後台「隱私權與訊息」裡 Google 官方的「廣告封鎖收益恢復」訊息
+     */
+    adBlockWall: false,
   },
 })

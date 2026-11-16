@@ -1,9 +1,12 @@
 <script setup lang="ts">
 /** 隱私權政策（AdSense 規定使用 Google 廣告的網站要說明 Cookie 的使用方式；開著廣告阻擋器也看得到，見 composables/useAdBlocked.ts） */
-const UPDATED_AT = '2026 年 11 月 13 日'
+const UPDATED_AT = '2026 年 11 月 16 日'
 const CONTACT_URL = 'https://github.com/han0717-game/han0717-game.github.io/issues'
 
-useHead({ title: '隱私權政策 | Han Game' })
+useHead({
+  title: '隱私權政策 | Han Game',
+  link: [{ rel: 'canonical', href: 'https://han0717-game.github.io/privacy/' }],
+})
 useSeoMeta({ description: 'Han Game（han0717-game.github.io）的隱私權政策：廣告 Cookie、資料使用方式與聯絡方式。' })
 </script>
 
@@ -55,7 +58,7 @@ useSeoMeta({ description: 'Han Game（han0717-game.github.io）的隱私權政�
 
       <h2>瀏覽器儲存空間</h2>
       <p>
-        部分遊戲會使用瀏覽器的 Service Worker，在沒有網路時顯示「無法連線」提示頁面。這些資料只存在你的裝置上，不包含個人資料，清除瀏覽器資料即可刪除。
+        部分遊戲會使用瀏覽器的 Service Worker，在沒有網路時顯示「無法連線」提示頁面；也會用瀏覽器的 localStorage 記住少量遊玩進度，例如是否看過開場劇情。這些資料只存在你的裝置上，不包含個人資料，也不會傳送給我們，清除瀏覽器資料即可刪除。
       </p>
 
       <h2>網站主機</h2>

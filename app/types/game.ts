@@ -47,6 +47,34 @@ export interface Game {
   accent: string
   /** 上架日期 YYYY-MM-DD */
   releasedAt?: string
+  /**
+   * 玩法與攻略頁（/games/{id}/）的內容。有填才會產生攻略頁，大廳也會出現「玩法攻略」連結
+   * AdSense 只允許在有原創內容的頁面放廣告，每款遊戲都盡量寫一份
+   */
+  guide?: GameGuide
+}
+
+/** 攻略頁裡的一個段落：標題底下可以放文字、條列、表格（都可省略，依序顯示） */
+export interface GameGuideSection {
+  /** 段落標題 */
+  heading: string
+  /** 文字，每個元素是一段 */
+  paragraphs?: string[]
+  /** 條列項目 */
+  list?: string[]
+  /** list 是步驟（顯示 1. 2. 3.）還是一般條列 */
+  ordered?: boolean
+  /** 表格：head 是欄位名稱，rows 每列的格數要跟 head 一樣 */
+  table?: { head: string[]; rows: string[][] }
+}
+
+/** 攻略頁的內容 */
+export interface GameGuide {
+  /** 頁面上方的開場介紹，每個元素是一段 */
+  intro: string[]
+  sections: GameGuideSection[]
+  /** 常見問題 */
+  faq?: { q: string; a: string }[]
 }
 
 /** games.json 的整體格式 */

@@ -40,6 +40,8 @@ watch(locked, async (on) => {
 })
 
 onMounted(async () => {
+  // app.config.ts 的 adsense.adBlockWall 關閉時完全不偵測（說明見該設定）
+  if (!adsense.adBlockWall) return
   host.value = window.location.hostname
   if (await isAdBlocked()) blocked.value = true
 })

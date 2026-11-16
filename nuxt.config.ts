@@ -1,4 +1,6 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
+import gamesData from './app/data/games.json'
+
 const SITE_URL = 'https://han0717-game.github.io/'
 const SITE_NAME = 'Han Game'
 const SITE_DESC = 'Han Game 遊戲大廳：收錄所有 Han 製作的網頁小遊戲，打開瀏覽器就能玩。'
@@ -54,6 +56,14 @@ export default defineNuxtConfig({
         },
       ],
       // AdSense 廣告程式不放這裡（這裡的設定連 404 錯誤頁也會帶到，錯誤頁放廣告違反 AdSense 政策），改由 app.vue 載入
+    },
+  },
+
+  // 預先產生的頁面：首頁連得到的頁面會自動找到，這裡再明確列出 sitemap 與每款遊戲的攻略頁（沒放在主打區的遊戲首頁不會直接連到）
+  nitro: {
+    prerender: {
+      crawlLinks: true,
+      routes: ['/', '/sitemap.xml', ...gamesData.games.filter((g) => 'guide' in g).map((g) => `/games/${g.id}/`)],
     },
   },
 

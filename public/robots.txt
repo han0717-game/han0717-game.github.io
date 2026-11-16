@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://han0717-game.github.io/sitemap.xml

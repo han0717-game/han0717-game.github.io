@@ -8,7 +8,9 @@ const year = new Date().getFullYear()
       <p class="footer__brand">HAN<b>GAME</b></p>
       <p class="footer__note">所有遊戲皆可在瀏覽器直接遊玩，建議使用最新版 Chrome、Safari 或 Edge。</p>
       <p class="footer__copy">
-        <NuxtLink to="/privacy" class="footer__link">隱私權政策</NuxtLink>
+        <NuxtLink to="/about/" class="footer__link">關於本站</NuxtLink>
+        <span aria-hidden="true">·</span>
+        <NuxtLink to="/privacy/" class="footer__link">隱私權政策</NuxtLink>
         <span aria-hidden="true">·</span>
         © {{ year }} Han Game. All rights reserved.
       </p>

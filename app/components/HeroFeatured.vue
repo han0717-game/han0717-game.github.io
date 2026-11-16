@@ -48,7 +48,9 @@ const platformLabel = { mobile: '手機', desktop: '電腦' } as const
             <AppIcon name="play" :size="18" />
             立即遊玩
           </a>
-          <a href="#games" class="btn btn--ghost">瀏覽全部遊戲</a>
+          <!-- 有攻略就連到攻略頁（列表就在正下方，不需要「瀏覽全部遊戲」） -->
+          <NuxtLink v-if="game.guide" :to="`/games/${game.id}/`" class="btn btn--ghost">玩法攻略</NuxtLink>
+          <a v-else href="#games" class="btn btn--ghost">瀏覽全部遊戲</a>
         </div>
 
         <p class="hero__platforms">
