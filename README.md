@@ -40,6 +40,7 @@ npm run typecheck  # TypeScript 型別檢查
 - 遊戲本體（`/trueHobo/1/` 等）整個畫在 canvas 上，Google 讀不到內容，**不要放廣告**。
 - 「請關閉廣告阻擋器」鎖定畫面由 `app/app.config.ts` 的 `adsense.adBlockWall` 控制，目前關閉（原因寫在設定旁）。
 - `/sitemap.xml` 在 `npm run generate` 時依 `games.json` 自動產生；新增其他頁面時，記得加進 `server/routes/sitemap.xml.ts` 的 `PAGES`。
+- `public/google8f7089ee30b132b0.html` 是 Google Search Console 的網站擁有權驗證檔，**不能刪**，刪了就會失去驗證。
 
 ## 遊戲介紹視窗
 
