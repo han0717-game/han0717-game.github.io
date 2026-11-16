@@ -47,6 +47,12 @@ npm run typecheck  # TypeScript 型別檢查
 網址 `https://han0717-game.github.io/?{id}` 會打開該遊戲的介紹視窗，例如 `https://han0717-game.github.io/?true-hobo-1`。
 點大廳裡的遊戲卡片也會打開同一個視窗，網址會跟著變，可以直接複製分享；視窗裡的「開始遊戲」另開新分頁。
 
+## 分享預覽（LINE、FB 貼網址時的卡片）
+
+- 標題、簡介、圖片設定在 [`nuxt.config.ts`](nuxt.config.ts) 最上面的「分享預覽」：簡介會自動帶入主打遊戲，換主打遊戲不用改。
+- 分享圖是 `public/og-image.jpg`（1200x630），**圖上有寫主打遊戲，換主打遊戲時要重做這張圖**。
+- LINE、FB 會快取預覽，改了之後舊的連結可能還是顯示舊卡片：FB 到 [Sharing Debugger](https://developers.facebook.com/tools/debug/) 按「重新抓取」，LINE 用 [Page Poker](https://poker.line.naver.jp/) 清除快取。
+
 ## 部署
 
 push 到 `main` 會自動執行 [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) 部署。

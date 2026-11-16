@@ -3,7 +3,19 @@ import gamesData from './app/data/games.json'
 
 const SITE_URL = 'https://han0717-game.github.io/'
 const SITE_NAME = 'Han Game'
-const SITE_DESC = 'Han Game 遊戲大廳：收錄所有 Han 製作的網頁小遊戲，打開瀏覽器就能玩。'
+
+// ---------- 分享預覽（貼網址到 LINE、FB、Messenger 時出現的卡片） ----------
+// 主打遊戲：跟大廳主打區同一款（第一個置頂且可以玩的；都沒置頂就用第一款可以玩的），換主打時簡介會自動跟著換
+const featured =
+  gamesData.games.find((g) => g.pinned && g.status === 'live') ?? gamesData.games.find((g) => g.status === 'live')
+const featuredTitle = featured ? [featured.title, featured.subtitle].filter(Boolean).join('：') : ''
+
+const SHARE_TITLE = 'Han Game 遊戲大廳｜免下載的原創網頁小遊戲'
+const SITE_DESC =
+  '手機、電腦打開瀏覽器就能玩，不用下載、不用註冊，一局只要一分鐘。' +
+  (featured ? `最新上線《${featuredTitle}》${featured.description}` : '')
+// 分享圖 1200x630（public/og-image.jpg）：圖上有寫主打遊戲，換主打遊戲時要重做這張圖
+const SHARE_IMAGE = `${SITE_URL}og-image.jpg`
 
 export default defineNuxtConfig({
   compatibilityDate: '2026-11-01',
@@ -40,8 +52,11 @@ export default defineNuxtConfig({
         { property: 'og:type', content: 'website' },
         { property: 'og:site_name', content: SITE_NAME },
         { property: 'og:url', content: SITE_URL },
-        { property: 'og:title', content: SITE_NAME },
+        { property: 'og:title', content: SHARE_TITLE },
         { property: 'og:description', content: SITE_DESC },
+        // 攻略頁會換成該遊戲的封面（pages/games/[id].vue）
+        { property: 'og:image', content: SHARE_IMAGE },
+        { name: 'twitter:card', content: 'summary_large_image' },
         { property: 'og:locale', content: 'zh_TW' },
         // AdSense 網站驗證（沿用原本 index.html 的設定，Google 只認 head 裡的）
         { name: 'google-adsense-account', content: 'ca-pub-9815906908978353' },
