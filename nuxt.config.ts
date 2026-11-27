@@ -12,8 +12,8 @@ const featuredTitle = featured ? [featured.title, featured.subtitle].filter(Bool
 
 const SHARE_TITLE = 'Han Game 遊戲大廳｜免下載的原創網頁小遊戲'
 const SITE_DESC =
-  '手機、電腦打開瀏覽器就能玩，不用下載、不用註冊，一局只要一分鐘。' +
-  (featured ? `最新上線《${featuredTitle}》${featured.description}` : '')
+  '手機、電腦打開瀏覽器就能玩，不用下載、不用註冊。' +
+  (featured ? `主打作品《${featuredTitle}》${featured.description}` : '')
 // 分享圖 1200x630（public/og-image.jpg）：圖上有寫主打遊戲，換主打遊戲時要重做這張圖
 const SHARE_IMAGE = `${SITE_URL}og-image.jpg`
 

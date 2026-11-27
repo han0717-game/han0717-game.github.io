@@ -45,6 +45,8 @@ const showImage = computed(() => !!props.game.cover && !failed.value)
     width: 100%;
     height: 100%;
     object-fit: cover;
+    // 圖片比 4:5 長（例如直接用手機截圖）時，從上面開始裁，保留最上方的標題
+    object-position: center top;
   }
 
   &__fallback {
