@@ -2,8 +2,19 @@
 /**
  * 遊戲玩法與攻略頁（/games/{id}/）：內容寫在 data/games.json 的 guide 欄位
  * 這是網站上主要的原創文字內容，可以放廣告（AdSense 不允許在沒有內容的頁面放廣告）
+ *
+ * 還沒發佈（coming-soon）的遊戲：攻略內容在打包時就清空了（data/publicGameData.ts），頁面只寫「敬請期待！」
+ * 這種頁面沒有內容：不放廣告、不讓搜尋引擎收錄（sitemap 也不列）
  */
-definePageMeta({ ads: true })
+definePageMeta({
+  ads: true,
+  // 要在換頁前決定，app.vue 才會拿到正確的 ads（決定要不要放廣告、載入廣告程式）
+  middleware: [
+    (to) => {
+      if (useGames().findGame(String(to.params.id))?.status !== 'live') to.meta.ads = false
+    },
+  ],
+})
 
 const SITE_URL = 'https://han0717-game.github.io'
 
@@ -16,7 +27,8 @@ if (!game?.guide) {
 }
 const guide = game.guide
 
-const playable = game.status === 'live' && !!game.url
+const released = game.status === 'live'
+const playable = released && !!game.url
 const platformLabel = { mobile: '手機', desktop: '電腦' } as const
 const fullTitle = [game.title, game.subtitle].filter(Boolean).join('：')
 const pageUrl = `${SITE_URL}/games/${game.id}/`
@@ -55,6 +67,7 @@ useSeoMeta({
   ogTitle: `${fullTitle} 玩法與攻略`,
   ogDescription: pageDesc,
   ogImage: coverUrl,
+  robots: released ? undefined : 'noindex',
 })
 </script>
 
@@ -109,7 +122,11 @@ useSeoMeta({
       </div>
     </header>
 
-    <article class="guide__body">
+    <div v-if="!released" class="guide__body">
+      <p class="guide__soon">敬請期待！</p>
+    </div>
+
+    <article v-else class="guide__body">
       <div class="guide__lead">
         <p v-for="(text, i) in guide.intro" :key="i">{{ text }}</p>
       </div>
@@ -454,6 +471,20 @@ useSeoMeta({
     dd {
       margin: 6px 0 0;
     }
+  }
+
+  // 還沒發佈：只有一行「敬請期待！」
+  &__soon {
+    padding: 48px 20px;
+    border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+    border-radius: $radius-lg;
+    background:
+      radial-gradient(70% 80% at 50% 0%, color-mix(in srgb, var(--accent) 14%, transparent), transparent 70%),
+      $c-surface-1;
+    text-align: center;
+    font-size: clamp(22px, 4vw, 28px);
+    font-weight: 900;
+    color: $c-text;
   }
 
   &__cta {

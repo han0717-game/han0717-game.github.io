@@ -20,7 +20,8 @@ export default defineEventHandler((event) => {
 
   const urls = [
     ...PAGES.map((p) => SITE_URL + p),
-    ...games.filter((g) => g.guide).map((g) => `${SITE_URL}/games/${g.id}/`),
+    // 即將推出的攻略頁只有「敬請期待！」，沒有內容不列
+    ...live.filter((g) => g.guide).map((g) => `${SITE_URL}/games/${g.id}/`),
     // 遊戲本體（同網域的 /trueHobo/1/ 等）
     ...live.filter((g) => g.url.startsWith(SITE_URL)).map((g) => g.url),
   ]
