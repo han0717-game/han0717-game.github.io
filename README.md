@@ -17,20 +17,26 @@ npm run typecheck  # TypeScript 型別檢查
 
 | 欄位 | 說明 |
 | --- | --- |
-| `id` | 唯一代號（英數、連字號） |
+| `id` | 流水號（`"1"`、`"2"`…，新遊戲接著往下編，不能重複）。不要用遊戲名稱，id 會出現在網址上（`/?{id}`、`/games/{id}/`），用名稱的話容易被猜到遊戲放在哪個資料夾 |
 | `title` / `subtitle` / `titleEn` | 主標題 / 副標題 / 英文名稱 |
 | `description` | 簡介 |
-| `url` | 遊戲網址（`coming-soon` 可留空） |
-| `cover` | 封面圖，建議直式 4:5（1080x1350）；留空會用 `accent` 自動產生封面 |
+| `url` | 遊戲網址（`coming-soon`、`hidden` 可以先填好，網站上不會出現） |
+| `cover` | 封面圖，建議直式 4:5（1080x1350）；留空會用 `accent` 自動產生封面。`coming-soon` 的封面要放 `public/covers/`（見下方） |
 | `category` | 分類，對應 `categories[].id` |
 | `tags` | 小標籤 |
 | `platforms` | `mobile`、`desktop` |
-| `status` | `live`（可玩）或 `coming-soon`（即將推出，卡片不能點） |
+| `status` | `live`（可玩）、`coming-soon`（即將推出：封面蓋印章，可以看介紹但不能玩）、`hidden`（隱藏：網站上完全不顯示） |
 | `badge` | `new`、`hot`、`update`（可省略） |
-| `pinned` | 置頂：`true` 會放在最上方主打區（只顯示一款，取第一個置頂且 `live` 的；都沒設定就用第一款 `live` 的） |
+| `pinned` | 置頂：`true` 會放在最上方主打區（只顯示一款，取第一個置頂的；`coming-soon` 也可以，主打區會蓋印章、不能玩；都沒設定就用第一款 `live` 的） |
 | `accent` | 遊戲代表色，例如 `#f6c27a` |
 | `releasedAt` | 上架日期 `YYYY-MM-DD`（可省略） |
 | `guide` | 玩法與攻略頁 `/games/{id}/` 的內容：`intro`（開場段落）、`sections`（標題 + 文字 / 條列 / 表格）、`faq`。有填才會產生攻略頁 |
+
+### 隱藏 / 即將推出
+
+- 打包時（[`app/data/publicGameData.ts`](app/data/publicGameData.ts)）`hidden` 的遊戲整筆拿掉、`coming-soon` 的 `url` 清空，所以網頁原始碼、JS、sitemap 裡都找不到。
+- `coming-soon` 的封面**不能放在遊戲自己的資料夾**（例如 `/newGame/pic.jpg`，看封面網址就知道遊戲在 `/newGame/`）。要放在這個 repo 的 `public/covers/`，檔名用 id（例如 `public/covers/8.jpg`），`cover` 填 `"/covers/8.jpg"`；放錯的話 build 會直接失敗、不會部署。
+- 這只管得到網站本身：**這個 repo 如果是公開的，`games.json` 在 GitHub 上誰都看得到**，遊戲本身的 repo 公開的話也一樣。不想被看到的網址，上線前先不要填。
 
 **每款新遊戲都要寫 `guide`**：攻略頁是網站上主要的原創文字內容，AdSense 審查看的就是這些。只有一張卡片、一句介紹的遊戲，對 Google 來說是「缺乏價值的內容」。
 
@@ -44,7 +50,7 @@ npm run typecheck  # TypeScript 型別檢查
 
 ## 遊戲介紹視窗
 
-網址 `https://han0717-game.github.io/?{id}` 會打開該遊戲的介紹視窗，例如 `https://han0717-game.github.io/?true-hobo-1`。
+網址 `https://han0717-game.github.io/?{id}` 會打開該遊戲的介紹視窗，例如 `https://han0717-game.github.io/?1`。
 點大廳裡的遊戲卡片也會打開同一個視窗，網址會跟著變，可以直接複製分享；視窗裡的「開始遊戲」另開新分頁。
 
 ## 分享預覽（LINE、FB 貼網址時的卡片）

@@ -1,13 +1,13 @@
 <script setup lang="ts">
 import type { GameBadge } from '~/types/game'
 
-defineProps<{ type: GameBadge | 'soon' }>()
+/** 「即將推出」不是角落標籤，是蓋在封面上的印章（GameStamp） */
+defineProps<{ type: GameBadge }>()
 
-const labels: Record<GameBadge | 'soon', string> = {
+const labels: Record<GameBadge, string> = {
   new: 'NEW',
   hot: 'HOT',
   update: '更新',
-  soon: '即將推出',
 }
 </script>
 
@@ -42,16 +42,6 @@ const labels: Record<GameBadge | 'soon', string> = {
   &--update {
     background: $c-update;
     color: #04162b;
-  }
-
-  &--soon {
-    font-family: $font-body;
-    letter-spacing: 0.04em;
-    background: rgba($c-bg, 0.72);
-    color: $c-text;
-    border: 1px solid $c-border-strong;
-    backdrop-filter: blur(6px);
-    -webkit-backdrop-filter: blur(6px);
   }
 }
 </style>

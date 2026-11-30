@@ -1,4 +1,5 @@
 import rawData from '../../app/data/games.json'
+import { toPublicGameData } from '../../app/data/publicGameData'
 import type { GameData } from '../../app/types/game'
 
 /**
@@ -13,7 +14,8 @@ const escapeXml = (s: string) =>
   s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;' })[c]!)
 
 export default defineEventHandler((event) => {
-  const { games } = rawData as GameData
+  // 隱藏的遊戲不列、即將推出的不列遊戲網址（server 不經過 nuxt.config.ts 的 vite 外掛，要自己處理）
+  const { games } = toPublicGameData(rawData as GameData)
   const live = games.filter((g) => g.status === 'live')
 
   const urls = [

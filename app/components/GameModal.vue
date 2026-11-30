@@ -81,7 +81,7 @@ onBeforeUnmount(() => {
 
       <div class="modal__cover">
         <GameCover :game="game" eager />
-        <GameBadge v-if="!playable" type="soon" class="modal__badge" />
+        <GameStamp v-if="!playable" />
         <GameBadge v-else-if="game.badge" :type="game.badge" class="modal__badge" />
       </div>
 

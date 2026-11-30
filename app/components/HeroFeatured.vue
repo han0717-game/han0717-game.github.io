@@ -1,8 +1,10 @@
 <script setup lang="ts">
 import type { Game } from '~/types/game'
 
-defineProps<{ game: Game; categoryName: string }>()
+const props = defineProps<{ game: Game; categoryName: string }>()
 
+/** 主打也可能是即將推出的遊戲（置頂的 coming-soon）：封面蓋印章、不能點、按鈕換成「即將推出」 */
+const playable = computed(() => props.game.status === 'live' && !!props.game.url)
 const platformLabel = { mobile: '手機', desktop: '電腦' } as const
 </script>
 
@@ -14,6 +16,7 @@ const platformLabel = { mobile: '手機', desktop: '電腦' } as const
 
     <div class="hero__inner">
       <a
+        v-if="playable"
         :href="game.url"
         target="_blank"
         rel="noopener"
@@ -23,12 +26,16 @@ const platformLabel = { mobile: '手機', desktop: '電腦' } as const
         <GameCover :game="game" eager />
         <span class="hero__visual-shine" aria-hidden="true" />
       </a>
+      <div v-else class="hero__visual">
+        <GameCover :game="game" eager />
+        <GameStamp />
+      </div>
 
       <div class="hero__content">
         <p class="hero__eyebrow">
           <span class="hero__pill">主打遊戲</span>
           <span>{{ categoryName }}</span>
-          <GameBadge v-if="game.badge" :type="game.badge" />
+          <GameBadge v-if="playable && game.badge" :type="game.badge" />
         </p>
 
         <h2 id="hero-title" class="hero__title">
@@ -44,10 +51,14 @@ const platformLabel = { mobile: '手機', desktop: '電腦' } as const
         </ul>
 
         <div class="hero__actions">
-          <a :href="game.url" target="_blank" rel="noopener" class="btn btn--primary">
+          <a v-if="playable" :href="game.url" target="_blank" rel="noopener" class="btn btn--primary">
             <AppIcon name="play" :size="18" />
             立即遊玩
           </a>
+          <button v-else type="button" class="btn btn--primary" disabled>
+            <AppIcon name="clock" :size="18" />
+            即將推出
+          </button>
           <!-- 有攻略就連到攻略頁（列表就在正下方，不需要「瀏覽全部遊戲」） -->
           <NuxtLink v-if="game.guide" :to="`/games/${game.id}/`" class="btn btn--ghost">玩法攻略</NuxtLink>
           <a v-else href="#games" class="btn btn--ghost">瀏覽全部遊戲</a>
@@ -141,11 +152,14 @@ const platformLabel = { mobile: '手機', desktop: '電腦' } as const
       width: 100%;
     }
 
-    @include hover {
-      transform: translateY(-6px) rotate(-0.6deg);
+    // 只有可以玩（是連結）的封面才有滑過的效果，即將推出的不能點
+    &[href] {
+      @include hover {
+        transform: translateY(-6px) rotate(-0.6deg);
 
-      .hero__visual-shine {
-        transform: translateX(120%) skewX(-18deg);
+        .hero__visual-shine {
+          transform: translateX(120%) skewX(-18deg);
+        }
       }
     }
   }

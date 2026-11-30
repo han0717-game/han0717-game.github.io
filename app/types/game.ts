@@ -6,8 +6,13 @@ export interface GameCategory {
   name: string
 }
 
-/** live：可以玩；coming-soon：即將推出（卡片不能點） */
-export type GameStatus = 'live' | 'coming-soon'
+/**
+ * live：可以玩
+ * coming-soon：即將推出（卡片上蓋「即將推出」印章，可以看介紹但不能玩；網址不會出現在網站上）
+ * hidden：隱藏（網站上完全不顯示，打包出來的檔案裡也找不到這款遊戲）
+ * 非 live 的遊戲在打包時就會被處理掉，見 data/publicGameData.ts
+ */
+export type GameStatus = 'live' | 'coming-soon' | 'hidden'
 
 /** 卡片角落的標籤 */
 export type GameBadge = 'new' | 'hot' | 'update'
@@ -16,7 +21,10 @@ export type GameBadge = 'new' | 'hot' | 'update'
 export type GamePlatform = 'mobile' | 'desktop'
 
 export interface Game {
-  /** 唯一代號（英數、連字號） */
+  /**
+   * 流水號（"1"、"2"…，新遊戲接著往下編，不能重複）
+   * 不要用遊戲名稱：id 會出現在網址上（/?{id}、/games/{id}/），用名稱容易被猜到遊戲放在哪個資料夾
+   */
   id: string
   /** 主標題 */
   title: string
@@ -26,9 +34,12 @@ export interface Game {
   titleEn?: string
   /** 簡介（一兩句話） */
   description: string
-  /** 遊戲網址；coming-soon 可留空字串 */
+  /** 遊戲網址；coming-soon / hidden 可以先填好，網站上不會出現，改成 live 才會出現 */
   url: string
-  /** 封面圖（建議直式 4:5，例如 1080x1350）；留空會用 accent 色自動產生封面 */
+  /**
+   * 封面圖（建議直式 4:5，例如 1080x1350）；留空會用 accent 色自動產生封面
+   * coming-soon 的封面不能放在遊戲自己的資料夾（看封面網址就知道遊戲網址），要放 public/covers/{id}.jpg 再填 "/covers/{id}.jpg"
+   */
   cover?: string
   /** 分類代號（對應 categories[].id） */
   category: string
@@ -39,7 +50,8 @@ export interface Game {
   status: GameStatus
   badge?: GameBadge
   /**
-   * 置頂：放在大廳最上方的主打區（只會顯示一款：取第一個置頂且可以玩的）
+   * 置頂：放在大廳最上方的主打區（只會顯示一款：取第一個置頂的）
+   * coming-soon 也可以置頂（主打區蓋印章、不能玩）；hidden 置頂沒有作用
    * 都沒有設定時，自動用列表裡第一款可以玩的遊戲
    */
   pinned?: boolean

@@ -16,10 +16,10 @@ const playable = computed(() => props.game.status === 'live' && !!props.game.url
   >
     <div class="card__media">
       <GameCover :game="game" class="card__cover" />
+      <GameStamp v-if="!playable" />
 
-      <div class="card__badges">
-        <GameBadge v-if="!playable" type="soon" />
-        <GameBadge v-else-if="game.badge" :type="game.badge" />
+      <div v-if="playable && game.badge" class="card__badges">
+        <GameBadge :type="game.badge" />
       </div>
     </div>
 
@@ -97,7 +97,7 @@ const playable = computed(() => props.game.status === 'live' && !!props.game.url
     transform: translateY(-1px) scale(0.99);
   }
 
-  // 即將推出：封面調暗，但一樣可以點開介紹視窗
+  // 即將推出：封面調暗、蓋印章（GameStamp），但一樣可以點開介紹視窗
   &.is-soon .card__cover {
     filter: grayscale(0.3) brightness(0.85);
   }

@@ -28,7 +28,7 @@ const guides = games.filter((g) => g.guide)
 const route = useRoute()
 const router = useRouter()
 
-/** 網址參數裡第一個對得到的遊戲 id（/?true-hobo-1、/?true-hobo-1&fbclid=… 都可以） */
+/** 網址參數裡第一個對得到的遊戲 id（/?1、/?1&fbclid=… 都可以） */
 const selectedGame = computed(() => {
   for (const key of Object.keys(route.query)) {
     const game = findGame(key)

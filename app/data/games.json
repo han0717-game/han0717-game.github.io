@@ -5,17 +5,17 @@
   ],
   "games": [
     {
-      "id": "true-hobo-1",
+      "id": "1",
       "title": "街友本色 I",
       "subtitle": "煙屁股大作戰",
       "titleEn": "True Hobo I: Butt Brawl",
       "description": "在台灣霓虹暗巷裡挑一根菸屁股，壓住猛吸、適時放開控溫，60 秒內抽出最高分！挑戰丐之奧義！",
       "url": "https://han0717-game.github.io/trueHobo/1/",
-      "cover": "https://han0717-game.github.io/trueHobo/1/images/og-image.jpg",
+      "cover": "/covers/1.jpg",
       "category": "1",
       "tags": ["黑色幽默", "60 秒挑戰", "單指操作"],
       "platforms": ["mobile", "desktop"],
-      "status": "live",
+      "status": "coming-soon",
       "badge": "new",
       "pinned": true,
       "accent": "#f6c27a",
@@ -145,7 +145,7 @@
       }
     },
     {
-      "id": "box-lunch",
+      "id": "2",
       "title": "台式便當模擬器",
       "titleEn": "Build Your Taiwanese Bento",
       "description": "選飯量、挑配菜、把主菜疊上白飯，配出你自己的台式便當。重量、熱量和價錢邊選邊算，湊滿套餐還會自動折價。",
@@ -342,7 +342,7 @@
       }
     },
     {
-      "id": "pizza",
+      "id": "3",
       "title": "手作披薩模擬器",
       "titleEn": "Build Your Pizza",
       "description": "挑餅皮和尺寸、抹醬鋪起司，再把配料撒滿整片或只放半邊。重量、熱量、價錢和每片熱量邊做邊算，還能做半半披薩。",
@@ -544,12 +544,12 @@
       }
     },
     {
-      "id": "braised-dish",
+      "id": "4",
       "title": "古早味滷味模擬器",
       "titleEn": "Build Your Taiwanese Lu Wei",
       "description": "選滷汁、加麵，再從 24 種料裡一份一份夾進碗裡，最後決定辣度和酸菜蔥花。重量、熱量、價錢和鈉含量邊夾邊算，夾料滿 $120 加麵免費。",
       "url": "https://han0717-game.github.io/braisedDish/",
-      "cover": "https://han0717-game.github.io/pic.jpg",
+      "cover": "https://han0717-game.github.io/braisedDish/pic.jpg",
       "category": "2",
       "tags": ["鈉含量估算", "模擬點餐", "3D 滷味碗"],
       "platforms": ["mobile", "desktop"],
@@ -745,7 +745,7 @@
       }
     },
     {
-      "id": "fried-chicken",
+      "id": "5",
       "title": "夜市炸雞排模擬器",
       "titleEn": "Build Your Night Market Fried Chicken",
       "description": "挑雞排和大小、決定要不要切，再撒調味粉、選辣度，加點炸物和飲料湊套餐。重量、熱量和價錢邊點邊算，還會換算要快走幾分鐘才消耗得掉。",
@@ -926,7 +926,7 @@
       }
     },
     {
-      "id": "rice-ball",
+      "id": "6",
       "title": "台式飯糰模擬器",
       "titleEn": "Build Your Taiwanese Rice Ball",
       "description": "選糯米和米量，決定油條、菜脯、酸菜、肉鬆要不要，再加蛋、加肉、配杯豆漿。飯糰切半看得到剖面，重量、熱量和價錢邊包邊算。",
@@ -1108,7 +1108,7 @@
       }
     },
     {
-      "id": "omelet",
+      "id": "7",
       "title": "台式蛋餅模擬器",
       "titleEn": "Build Your Taiwanese Egg Crepe",
       "description": "選餅皮和蛋的數量，把起司、培根、玉米捲進去，再淋上醬油膏、決定要不要切。蛋餅切開看得到螺旋斷面，重量、熱量和價錢邊做邊算。",

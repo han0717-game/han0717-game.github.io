@@ -21,6 +21,8 @@ const platformLabel = { mobile: '手機', desktop: '電腦' } as const
 const fullTitle = [game.title, game.subtitle].filter(Boolean).join('：')
 const pageUrl = `${SITE_URL}/games/${game.id}/`
 const pageDesc = `${fullTitle}玩法教學與攻略：${game.description}`
+// 分享預覽和結構化資料要完整網址（封面可能是 "/covers/xxx.jpg" 這種站內路徑）
+const coverUrl = game.cover ? new URL(game.cover, SITE_URL).href : undefined
 
 useHead({
   title: `${fullTitle} 玩法與攻略 | Han Game`,
@@ -35,7 +37,7 @@ useHead({
         alternateName: game.titleEn,
         description: game.description,
         url: game.url || pageUrl,
-        image: game.cover,
+        image: coverUrl,
         genre: game.tags,
         gamePlatform: 'Web browser',
         applicationCategory: 'Game',
@@ -52,7 +54,7 @@ useSeoMeta({
   ogUrl: pageUrl,
   ogTitle: `${fullTitle} 玩法與攻略`,
   ogDescription: pageDesc,
-  ogImage: game.cover,
+  ogImage: coverUrl,
 })
 </script>
 
@@ -69,6 +71,7 @@ useSeoMeta({
     <header class="guide__head">
       <div class="guide__cover">
         <GameCover :game="game" eager />
+        <GameStamp v-if="!playable" />
       </div>
 
       <div class="guide__intro">
@@ -202,6 +205,7 @@ useSeoMeta({
   }
 
   &__cover {
+    position: relative;
     justify-self: center;
     width: min(56vw, 220px);
     border-radius: $radius-md;
