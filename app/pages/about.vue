@@ -56,7 +56,7 @@ useSeoMeta({
 
       <h2>免費遊玩與廣告</h2>
       <p>
-        所有遊戲都可以免費遊玩。為了維持網站和新遊戲的製作，本站在部分頁面刊登 Google 廣告；廣告如何使用 Cookie，請見
+        所有遊戲都可以免費遊玩。為了維持網站和新遊戲的製作，本站在部分頁面刊登 Infolinks 廣告；廣告如何使用 Cookie，請見
         <NuxtLink to="/privacy">隱私權政策</NuxtLink>。
       </p>
 

@@ -21,7 +21,7 @@ useHead({
   link: [{ rel: 'canonical', href: 'https://han0717-game.github.io/' }],
 })
 
-/** 有寫攻略的遊戲（「關於這裡」區塊列出連結，搜尋引擎和 AdSense 審查才找得到攻略頁） */
+/** 有寫攻略的遊戲（「關於這裡」區塊列出連結，搜尋引擎才找得到攻略頁） */
 const guides = games.filter((g) => g.guide)
 
 // ---------- 遊戲介紹視窗：網址 /?{id} 就打開該遊戲 ----------

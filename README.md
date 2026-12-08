@@ -38,13 +38,16 @@ npm run typecheck  # TypeScript 型別檢查
 - `coming-soon` 的封面**不能放在遊戲自己的資料夾**（例如 `/newGame/pic.jpg`，看封面網址就知道遊戲在 `/newGame/`）。要放在這個 repo 的 `public/covers/`，檔名用 id（例如 `public/covers/8.jpg`），`cover` 填 `"/covers/8.jpg"`；放錯的話 build 會直接失敗、不會部署。
 - 這只管得到網站本身：**這個 repo 如果是公開的，`games.json` 在 GitHub 上誰都看得到**，遊戲本身的 repo 公開的話也一樣。不想被看到的網址，上線前先不要填。
 
-**每款新遊戲都要寫 `guide`**：攻略頁是網站上主要的原創文字內容，AdSense 審查看的就是這些。只有一張卡片、一句介紹的遊戲，對 Google 來說是「缺乏價值的內容」。
+**每款新遊戲都要寫 `guide`**：攻略頁是網站上主要的原創文字內容，搜尋引擎收錄、廣告能放的也是這些頁面。只有一張卡片、一句介紹的遊戲，對 Google 來說是「缺乏價值的內容」。
 
-## Google 廣告（AdSense）規則
+## 廣告（Infolinks）規則
 
-- 廣告預設**不放**，頁面要寫 `definePageMeta({ ads: true })` 才會放（目前：大廳首頁、遊戲攻略頁）。沒有原創內容的頁面（隱私權政策、關於、錯誤頁）不要開。
-- 遊戲本體（`/trueHobo/1/` 等）整個畫在 canvas 上，Google 讀不到內容，**不要放廣告**。
-- 「請關閉廣告阻擋器」鎖定畫面由 `app/app.config.ts` 的 `adsense.adBlockWall` 控制，目前關閉（原因寫在設定旁）。
+- 廣告用 [Infolinks](https://publishers.infolinks.com/)，設定（`pid`、`wsid`）在 [`app/app.config.ts`](app/app.config.ts) 的 `infolinks`。要放哪些廣告類型在 Infolinks 後台設定，網站程式不用改。
+- 廣告預設**不放**，頁面要寫 `definePageMeta({ ads: true })` 才會載入 Infolinks（目前：大廳首頁、遊戲攻略頁）。沒有原創內容的頁面（隱私權政策、關於、錯誤頁）不要開。
+- Infolinks 程式只載入一次（訪客第一次進到可以放廣告的頁面時）。在站內點連結換頁不會重新整理網頁，換過去的頁面不一定會再出現文字內廣告。
+- 遊戲本體（`/trueHobo/1/` 等）整個畫在 canvas 上，沒有文字內容，**不要放廣告**。
+- [`public/ads.txt`](public/ads.txt) 要貼上 Infolinks 後台提供的 ads.txt 內容（整份照貼），Infolinks 帳號有變動時記得更新。
+- 「請關閉廣告阻擋器」鎖定畫面由 `app/app.config.ts` 的 `infolinks.adBlockWall` 控制，目前關閉（原因寫在設定旁）。
 - `/sitemap.xml` 在 `npm run generate` 時依 `games.json` 自動產生；新增其他頁面時，記得加進 `server/routes/sitemap.xml.ts` 的 `PAGES`。
 - `public/google8f7089ee30b132b0.html` 是 Google Search Console 的網站擁有權驗證檔，**不能刪**，刪了就會失去驗證。
 

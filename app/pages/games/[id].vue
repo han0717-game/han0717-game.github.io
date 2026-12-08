@@ -1,7 +1,7 @@
 <script setup lang="ts">
 /**
  * 遊戲玩法與攻略頁（/games/{id}/）：內容寫在 data/games.json 的 guide 欄位
- * 這是網站上主要的原創文字內容，可以放廣告（AdSense 不允許在沒有內容的頁面放廣告）
+ * 這是網站上主要的原創文字內容，可以放廣告（沒有內容的頁面不放廣告）
  *
  * 還沒發佈（coming-soon）的遊戲：攻略內容在打包時就清空了（data/publicGameData.ts），頁面只寫「敬請期待！」
  * 這種頁面沒有內容：不放廣告、不讓搜尋引擎收錄（sitemap 也不列）

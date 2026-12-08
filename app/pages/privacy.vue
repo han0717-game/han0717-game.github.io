@@ -1,6 +1,6 @@
 <script setup lang="ts">
-/** 隱私權政策（AdSense 規定使用 Google 廣告的網站要說明 Cookie 的使用方式；開著廣告阻擋器也看得到，見 composables/useAdBlocked.ts） */
-const UPDATED_AT = '2026 年 11 月 16 日'
+/** 隱私權政策（放廣告的網站要說明廣告 Cookie 的使用方式；開著廣告阻擋器也看得到，見 composables/useAdBlocked.ts） */
+const UPDATED_AT = '2026 年 12 月 8 日'
 const CONTACT_URL = 'https://github.com/han0717-game/han0717-game.github.io/issues'
 
 useHead({
@@ -29,31 +29,28 @@ useSeoMeta({ description: 'Han Game（han0717-game.github.io）的隱私權政�
       </p>
 
       <h2>廣告與 Cookie</h2>
-      <p>本站使用 Google AdSense 刊登廣告，廣告收入用來維持本站與遊戲的免費開放。</p>
+      <p>
+        本站使用 Infolinks 刊登廣告，廣告收入用來維持本站與遊戲的免費開放。頁面文字中的部分字詞可能會被標示成廣告連結，這些連結由 Infolinks 提供，不代表本站推薦。
+      </p>
       <ul>
-        <li>Google 等第三方廣告供應商會使用 Cookie，依據你先前造訪本站或其他網站的紀錄，向你顯示廣告。</li>
-        <li>
-          Google 使用廣告 Cookie，讓 Google 及其合作夥伴能依據你造訪本站和（或）網際網路上其他網站的情形，向你放送廣告。
-        </li>
+        <li>Infolinks 及其合作的第三方廣告供應商會使用 Cookie 等技術，依據你造訪本站或其他網站的紀錄，向你顯示廣告。</li>
         <li>
           你可以前往
-          <a href="https://adssettings.google.com/" target="_blank" rel="noopener">Google 廣告設定</a>
-          停用個人化廣告，或前往
+          <a href="https://www.infolinks.com/opt-out/" target="_blank" rel="noopener">Infolinks 退出頁面</a>
+          停用 Infolinks 的個人化廣告，或前往
           <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener">aboutads.info</a>
           停用第三方供應商用於個人化廣告的 Cookie。
         </li>
         <li>
-          想進一步了解 Google 如何使用這些資料，請參考
-          <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">
-            Google 如何使用合作夥伴網站或應用程式的資訊
-          </a>
+          想進一步了解 Infolinks 如何使用這些資料，請參考
+          <a href="https://www.infolinks.com/privacy-policy/" target="_blank" rel="noopener">Infolinks 隱私權政策</a>
           。
         </li>
       </ul>
 
       <h2>廣告阻擋偵測</h2>
       <p>
-        本站會在你的瀏覽器中檢查 Google 廣告程式能否正常載入，以判斷廣告是否被阻擋；檢查時會嘗試連線至 Google 的廣告伺服器。檢查結果只在你的瀏覽器中使用，本站不會記錄或保存。
+        本站會在你的瀏覽器中檢查 Infolinks 廣告程式能否正常載入，以判斷廣告是否被阻擋；檢查時會嘗試連線至 Infolinks 的廣告伺服器。檢查結果只在你的瀏覽器中使用，本站不會記錄或保存。
       </p>
 
       <h2>瀏覽器儲存空間</h2>

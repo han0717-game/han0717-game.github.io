@@ -1,1 +1,1 @@
-google.com, pub-9815906908978353, DIRECT, f08c47fec0942fa0
+# Infolinks: paste the full ads.txt content from the Infolinks publisher dashboard (publishers.infolinks.com) below this line

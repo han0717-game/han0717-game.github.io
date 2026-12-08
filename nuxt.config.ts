@@ -92,8 +92,6 @@ export default defineNuxtConfig({
         { property: 'og:image', content: SHARE_IMAGE },
         { name: 'twitter:card', content: 'summary_large_image' },
         { property: 'og:locale', content: 'zh_TW' },
-        // AdSense 網站驗證（沿用原本 index.html 的設定，Google 只認 head 裡的）
-        { name: 'google-adsense-account', content: 'ca-pub-9815906908978353' },
       ],
       link: [
         { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' },
@@ -104,7 +102,7 @@ export default defineNuxtConfig({
           href: 'https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Oswald:wght@500;700&display=swap',
         },
       ],
-      // AdSense 廣告程式不放這裡（這裡的設定連 404 錯誤頁也會帶到，錯誤頁放廣告違反 AdSense 政策），改由 app.vue 載入
+      // Infolinks 廣告程式不放這裡（這裡的設定連 404 錯誤頁也會帶到，錯誤頁沒有內容不該放廣告），改由 app.vue 載入
     },
   },
 

@@ -3,7 +3,7 @@ import { toPublicGameData } from '../../app/data/publicGameData'
 import type { GameData } from '../../app/types/game'
 
 /**
- * /sitemap.xml：給 Google 等搜尋引擎（和 AdSense 審查）的網址清單
+ * /sitemap.xml：給 Google 等搜尋引擎的網址清單
  * `npm run generate` 時預先產生成靜態檔（nuxt.config.ts 的 nitro.prerender），依 games.json 自動列出攻略頁與遊戲
  * 新增頁面時記得加進下面的 PAGES
  */
