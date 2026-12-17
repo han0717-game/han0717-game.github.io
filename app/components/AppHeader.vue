@@ -52,8 +52,8 @@ onBeforeUnmount(() => window.removeEventListener('scroll', onScroll))
   &.is-scrolled {
     background: rgba($c-bg, 0.78);
     border-bottom-color: $c-border;
+    // 只寫標準寫法：打包時會自動補 -webkit-（兩個都寫的話，壓縮 CSS 時標準的那行會被吃掉，Chrome 就沒有模糊）
     backdrop-filter: blur(14px) saturate(140%);
-    -webkit-backdrop-filter: blur(14px) saturate(140%);
   }
 
   &__inner {

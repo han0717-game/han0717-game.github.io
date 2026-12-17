@@ -53,9 +53,17 @@ function onDialogClick(e: MouseEvent) {
   if (e.target === dialogEl.value) emit('close')
 }
 
+/**
+ * 直接開 /?{id} 進來的：頁面一出現就已經蓋著載入畫面（暗色背景，見 nuxt.config.ts 的 MODAL_PENDING_SCRIPT）
+ * 視窗的背景就不再淡入，直接接上，不然背景會先消失再淡入、閃一下
+ */
+const fromPending = import.meta.client && document.documentElement.classList.contains('is-modal-pending')
+
 onMounted(() => {
   dialogEl.value?.showModal()
   document.documentElement.classList.add('is-modal-open')
+  // 視窗開好了，拿掉載入畫面
+  document.documentElement.classList.remove('is-modal-pending')
 })
 
 onBeforeUnmount(() => {
@@ -69,6 +77,7 @@ onBeforeUnmount(() => {
   <dialog
     ref="dialogEl"
     class="modal"
+    :class="{ 'modal--from-pending': fromPending }"
     :style="{ '--accent': game.accent }"
     aria-labelledby="modal-title"
     @cancel.prevent="emit('close')"
@@ -146,9 +155,13 @@ onBeforeUnmount(() => {
 
   &::backdrop {
     background: rgba(0, 0, 0, 0.72);
+    // 只寫標準寫法：打包時會自動補 -webkit-（兩個都寫的話，壓縮 CSS 時標準的那行會被吃掉，Chrome 就沒有模糊）
     backdrop-filter: blur(6px);
-    -webkit-backdrop-filter: blur(6px);
     animation: backdrop-in 0.3s ease-out;
+  }
+
+  &--from-pending::backdrop {
+    animation: none;
   }
 
   // ---------- 視窗本體 ----------

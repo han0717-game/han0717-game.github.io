@@ -89,8 +89,55 @@ button {
 
 // 遊戲介紹視窗打開時、廣告被擋鎖住網站時，背後的頁面不能捲動
 html.is-modal-open,
+html.is-modal-pending,
 html.is-gated {
   overflow: hidden;
+}
+
+// ---------- 直接開 /?{id}、視窗還沒打開前的載入畫面（nuxt.config.ts 的 MODAL_PENDING_SCRIPT 加上 class） ----------
+// 背景跟遊戲介紹視窗的背景（GameModal.vue 的 ::backdrop）一模一樣，視窗打開時接得上，看不出換過
+// 用 body 的 ::before / ::after 畫：不用等 Vue 接手畫面（hydration）就能顯示
+html.is-modal-pending body {
+  // 暗色背景
+  &::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: rgba(0, 0, 0, 0.72);
+    // 只寫標準寫法：打包時會自動補 -webkit-（兩個都寫的話，壓縮 CSS 時標準的那行會被吃掉，Chrome 就沒有模糊）
+    backdrop-filter: blur(6px);
+  }
+
+  // 轉圈圈：稍微晚一點才出現，網路快的時候視窗直接跳出來，不會閃一下轉圈圈
+  &::after {
+    content: '';
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    z-index: 1001;
+    width: 44px;
+    height: 44px;
+    margin: -22px 0 0 -22px;
+    border: 3px solid rgba(255, 255, 255, 0.14);
+    border-top-color: $c-primary;
+    border-radius: 50%;
+    animation:
+      modal-pending-spin 0.8s linear infinite,
+      modal-pending-in 0.2s 0.25s ease-out both;
+  }
+}
+
+@keyframes modal-pending-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes modal-pending-in {
+  from {
+    opacity: 0;
+  }
 }
 
 // ---------- 按鈕（主打區、遊戲介紹視窗共用） ----------

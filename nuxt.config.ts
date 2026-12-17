@@ -38,6 +38,16 @@ const SITE_DESC =
 // 分享圖 1200x630（public/og-image.jpg）：圖上有寫主打遊戲，換主打遊戲時要重做這張圖
 const SHARE_IMAGE = `${SITE_URL}og-image.jpg`
 
+// ---------- 直接開 /?{id} 時，一開頁面就先蓋上載入畫面 ----------
+// 遊戲介紹視窗要等 JS 下載、執行完才打得開，手機上大廳會先出現一兩秒才突然跳出視窗
+// 這段放在 <head>、HTML 一讀到就執行（不用等 JS）：網址參數對得到遊戲 id 就在 <html> 加上 is-modal-pending，
+// 畫面一出現就是暗色背景 + 載入動畫（assets/scss/main.scss），視窗打開時再拿掉（components/GameModal.vue）
+// id 清單跟大廳用的是同一份資料，判斷結果跟 pages/index.vue 的 selectedGame 一樣
+const MODAL_PENDING_SCRIPT = `(function(){var ids=${JSON.stringify(gamesData.games.map((g) => g.id))};
+if(location.pathname!=='/')return;
+var keys=Array.from(new URLSearchParams(location.search).keys());
+if(keys.some(function(k){return ids.indexOf(k)>-1}))document.documentElement.classList.add('is-modal-pending')})()`
+
 export default defineNuxtConfig({
   compatibilityDate: '2026-11-01',
   devtools: { enabled: true },
@@ -102,6 +112,7 @@ export default defineNuxtConfig({
           href: 'https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Oswald:wght@500;700&display=swap',
         },
       ],
+      script: [{ innerHTML: MODAL_PENDING_SCRIPT }],
       // Infolinks 廣告程式不放這裡（這裡的設定連 404 錯誤頁也會帶到，錯誤頁沒有內容不該放廣告），改由 app.vue 載入
     },
   },
