@@ -247,12 +247,16 @@ function resetFilter() {
   }
 }
 
-// ---------- 廣告：橫幅在主打遊戲下面（上方間距由主打區塊的下邊距提供）；原生廣告浮在畫面左下角（app.vue） ----------
+// ---------- 廣告：橫幅電腦版在主打遊戲下面（上方間距由主打區塊的下邊距提供），手機版固定在畫面底部（AdBanner 自己處理）；
+// 原生廣告在 app.vue（電腦浮在左下角，手機排在頁尾上面） ----------
+// 間距、寬度只寫電腦版：手機版的橫幅固定在畫面底部，套到 margin 會離開底部
 .lobby-ad {
-  @include container;
+  @include up(md) {
+    @include container;
 
-  &--banner {
-    margin-bottom: 48px;
+    &--banner {
+      margin-bottom: 48px;
+    }
   }
 }
 

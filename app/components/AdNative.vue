@@ -1,7 +1,9 @@
 <script setup lang="ts">
 /**
  * Adsterra 原生廣告 Native Banner（設定在 app.config.ts 的 adsterra.nativeBanner）
- * 浮在畫面左下角（手機貼齊底部），捲動時跟著畫面；放在 app.vue，全站共用一個
+ * - 電腦：浮在畫面左下角，捲動時跟著畫面
+ * - 手機：不浮動，排在頁面內容和頁尾之間（廣告有好幾則大圖，浮動會蓋住大半個畫面；手機固定在畫面底部的是 AdBanner）
+ * - 放在 app.vue，全站共用一個
  * - 只在可以放廣告的頁面出現（composables/useAds.ts）
  * - 廣告程式會把廣告放進 id="container-{key}" 的區塊，所以全站只能放一個
  * - 廣告真的放進來之前整塊看不到（不會出現只有 × 的空框）；廣告程式載入失敗（被廣告阻擋器擋掉）時整塊拿掉
@@ -64,15 +66,21 @@ watch(box, (el) => {
     opacity: 1;
   }
 
-  // 手機：貼齊畫面底部、左右滿版
+  // 手機：不浮動，跟著頁面排在內容和頁尾之間（app.vue 裡放在 AppFooter 前面），左右留跟內容一樣的邊距
   @include down(md) {
-    left: 0;
-    right: 0;
-    bottom: 0;
+    position: static;
     width: auto;
-    padding-bottom: calc(8px + env(safe-area-inset-bottom));
-    border-width: 1px 0 0;
-    border-radius: $radius-md $radius-md 0 0;
+    margin: 48px $gutter 0;
+    box-shadow: none;
+
+    // 廣告還沒放進來（或沒有廣告可放）時收成 0 高度，不在頁面上留一塊空白；寬度照樣有，廣告程式排得出版面
+    &:not(:has(.ad-native__body > *)) {
+      height: 0;
+      margin-top: 0;
+      padding-block: 0;
+      border-width: 0;
+      overflow: hidden;
+    }
   }
 
   &__bar {

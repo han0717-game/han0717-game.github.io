@@ -32,7 +32,7 @@ useHead(() =>
 // ---------- 廣告（Adsterra） ----------
 // 沒有原創內容的畫面（隱私權政策、錯誤頁、「請關閉廣告阻擋器」這類提示畫面…）不放廣告
 // 所以預設不放，只有頁面寫了 definePageMeta({ ads: true }) 才放（目前是大廳首頁和遊戲攻略頁）
-// 橫幅（AdBanner）是放在頁面裡的元件；原生廣告（AdNative）浮在畫面左下角，放在下面的 <template>；
+// 橫幅（AdBanner）是放在頁面裡的元件（手機版固定在畫面底部）；原生廣告（AdNative）電腦浮在畫面左下角、手機排在頁尾上面，放在下面的 <template>；
 // Social Bar 浮在畫面角落、由廣告程式自己決定位置，在這裡載入
 const adsAllowed = useAdsAllowed()
 
@@ -54,9 +54,9 @@ watch(adsAllowed, loadSocialBar)
   <div v-if="!siteLocked" class="app">
     <AppHeader :live-count="liveCount" :total-count="games.length" />
     <NuxtPage />
-    <AppFooter />
-    <!-- 原生廣告浮在畫面左下角，全站共用一個（只在可以放廣告的頁面出現） -->
+    <!-- 原生廣告：電腦浮在畫面左下角，手機排在內容和頁尾之間；全站共用一個（只在可以放廣告的頁面出現） -->
     <AdNative />
+    <AppFooter />
   </div>
   <AdBlockWall />
 </template>
@@ -70,6 +70,11 @@ watch(adsAllowed, loadSocialBar)
 
   > main {
     flex: 1;
+  }
+
+  // 手機：橫幅廣告固定在畫面底部，頁面底下留一塊跟廣告一樣高的空白（高度由 AdBanner 設定），捲到底時頁尾不會被蓋住
+  @include down(md) {
+    padding-bottom: var(--ad-banner-h, 0px);
   }
 }
 </style>
