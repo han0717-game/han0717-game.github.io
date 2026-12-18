@@ -95,6 +95,8 @@ function resetFilter() {
       </div>
     </section>
 
+    <AdBanner class="lobby-ad lobby-ad--banner" />
+
     <section class="intro" aria-labelledby="intro-title">
       <div class="intro__text">
         <h2 id="intro-title" class="intro__title">關於這裡</h2>
@@ -122,6 +124,8 @@ function resetFilter() {
         </ul>
       </div>
     </section>
+
+    <AdNative class="lobby-ad lobby-ad--native" />
 
     <!-- 靜態網站預先產生的 HTML 沒有網址參數，所以視窗只在瀏覽器端顯示（ClientOnly），避免 hydration 不一致 -->
     <ClientOnly>
@@ -242,6 +246,19 @@ function resetFilter() {
       border-color: $c-primary;
       color: $c-primary;
     }
+  }
+}
+
+// ---------- 廣告：橫幅在遊戲列表下面，原生廣告在最下面 ----------
+.lobby-ad {
+  @include container;
+
+  &--banner {
+    margin-top: 56px;
+  }
+
+  &--native {
+    margin-top: 64px;
   }
 }
 

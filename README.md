@@ -40,14 +40,16 @@ npm run typecheck  # TypeScript 型別檢查
 
 **每款新遊戲都要寫 `guide`**：攻略頁是網站上主要的原創文字內容，搜尋引擎收錄、廣告能放的也是這些頁面。只有一張卡片、一句介紹的遊戲，對 Google 來說是「缺乏價值的內容」。
 
-## 廣告（Infolinks）規則
+## 廣告（Adsterra）規則
 
-- 廣告用 [Infolinks](https://publishers.infolinks.com/)，設定（`pid`、`wsid`）在 [`app/app.config.ts`](app/app.config.ts) 的 `infolinks`。要放哪些廣告類型在 Infolinks 後台設定，網站程式不用改。
-- 廣告預設**不放**，頁面要寫 `definePageMeta({ ads: true })` 才會載入 Infolinks（目前：大廳首頁、遊戲攻略頁）。沒有原創內容的頁面（隱私權政策、關於、錯誤頁）不要開。
-- Infolinks 程式只載入一次（訪客第一次進到可以放廣告的頁面時）。在站內點連結換頁不會重新整理網頁，換過去的頁面不一定會再出現文字內廣告。
+- 廣告用 [Adsterra](https://adsterra.com/)，三種廣告的 key、程式網址在 [`app/app.config.ts`](app/app.config.ts) 的 `adsterra`（都是後台「GET CODE」給的值）：
+  - **Social Bar**：浮在畫面角落，由 `app.vue` 載入，只載入一次（訪客第一次進到可以放廣告的頁面時），之後在站內換頁不會拿掉。
+  - **468x60 橫幅**：`<AdBanner />`，一頁只能放一個。手機螢幕比 468px 窄時會整個等比例縮小。
+  - **Native Banner**：`<AdNative />`，一頁只能放一個（廣告程式找的是固定的 `container-{key}` 區塊）。
+- 廣告預設**不放**，頁面要寫 `definePageMeta({ ads: true })`，Social Bar 才會載入、`AdBanner` / `AdNative` 才會出現（目前：大廳首頁、遊戲攻略頁）。沒有原創內容的頁面（隱私權政策、關於、錯誤頁）不要開。
+- 廣告程式被擋（載入失敗）時，`AdBanner` / `AdNative` 整塊拿掉，不留空白。
 - 遊戲本體（`/trueHobo/1/` 等）整個畫在 canvas 上，沒有文字內容，**不要放廣告**。
-- [`public/ads.txt`](public/ads.txt) 要貼上 Infolinks 後台提供的 ads.txt 內容（整份照貼），Infolinks 帳號有變動時記得更新。
-- 「請關閉廣告阻擋器」鎖定畫面由 `app/app.config.ts` 的 `infolinks.adBlockWall` 控制，目前關閉（原因寫在設定旁）。
+- 「請關閉廣告阻擋器」鎖定畫面由 `app/app.config.ts` 的 `adsterra.adBlockWall` 控制，目前關閉（原因寫在設定旁）。
 - `/sitemap.xml` 在 `npm run generate` 時依 `games.json` 自動產生；新增其他頁面時，記得加進 `server/routes/sitemap.xml.ts` 的 `PAGES`。
 - `public/google8f7089ee30b132b0.html` 是 Google Search Console 的網站擁有權驗證檔，**不能刪**，刪了就會失去驗證。
 

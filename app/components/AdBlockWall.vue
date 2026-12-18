@@ -1,13 +1,13 @@
 <script setup lang="ts">
 /**
  * 廣告被擋時，整個網站換成「請關閉廣告阻擋器」畫面（不能關閉，只能重新整理）
- * - 頁面一開就試著連一次 Infolinks 廣告程式的網址，連不上（被擋）才鎖住。
+ * - 頁面一開就試著連一次 Adsterra 廣告程式（Social Bar）的網址，連不上（被擋）才鎖住。
  *   網路慢只是還沒載完的話，連得上，不會誤鎖；離線也不會鎖
  * - 鎖住時：背後的網站內容設成 inert（點不到、Tab 不到），頁面不能捲動，遊戲介紹視窗也不會打開
  * - class 名稱刻意不用 ad / adblock 等字眼，避免被廣告阻擋器的過濾規則直接把這個畫面藏起來
  * - 文字直接改下面 <template> 裡的內容
  */
-const { infolinks } = useAppConfig()
+const { adsterra } = useAppConfig()
 
 const blocked = useAdBlocked()
 /** 被擋而且不在隱私權政策頁才鎖（composables/useAdBlocked.ts） */
@@ -17,7 +17,7 @@ const reloadBtn = ref<HTMLButtonElement | null>(null)
 
 async function isAdBlocked(): Promise<boolean> {
   try {
-    await fetch(infolinks.scriptUrl, { method: 'HEAD', mode: 'no-cors', cache: 'no-store' })
+    await fetch(adsterra.socialBar.src, { method: 'HEAD', mode: 'no-cors', cache: 'no-store' })
     return false
   } catch {
     // 沒網路也會連不上，那不算被擋
@@ -38,8 +38,8 @@ watch(locked, async (on) => {
 })
 
 onMounted(async () => {
-  // app.config.ts 的 infolinks.adBlockWall 關閉時完全不偵測（說明見該設定）
-  if (!infolinks.adBlockWall) return
+  // app.config.ts 的 adsterra.adBlockWall 關閉時完全不偵測（說明見該設定）
+  if (!adsterra.adBlockWall) return
   host.value = window.location.hostname
   if (await isAdBlocked()) blocked.value = true
 })

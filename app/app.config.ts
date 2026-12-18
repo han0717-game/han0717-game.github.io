@@ -1,11 +1,22 @@
 export default defineAppConfig({
-  infolinks: {
-    /** Infolinks 發布商 ID（Infolinks 後台 publishers.infolinks.com 給的程式碼裡的 infolinks_pid） */
-    pid: 3449608,
-    /** 網站 ID（程式碼裡的 infolinks_wsid） */
-    wsid: 0,
-    /** 廣告程式。後台給的程式碼是 http://，本站是 https，用 http 會被瀏覽器擋掉，所以改成 https:// */
-    scriptUrl: 'https://resources.infolinks.com/js/infolinks_main.js',
+  /** Adsterra 廣告：key、網址都是 Adsterra 後台「GET CODE」給的程式碼裡的值 */
+  adsterra: {
+    /** Social Bar：浮在畫面角落的通知式廣告，由 app.vue 載入 */
+    socialBar: {
+      src: 'https://bauval.org/14/961c45b2f48900e1a4d00630c08b2d2a',
+    },
+    /** Native Banner：components/AdNative.vue（廣告會放進 id="container-{key}" 的區塊） */
+    nativeBanner: {
+      key: '4b37c6443cef10d4d2cacd727717d342',
+      src: 'https://bauval.org/21/4b37c6443cef10d4d2cacd727717d342',
+    },
+    /** 468x60 橫幅：components/AdBanner.vue（key 是程式碼裡 atOptions 的 key） */
+    banner: {
+      key: '4b204b7ea64343ec8ec1b3b6cd79e514',
+      src: 'https://bauval.org/22/4b204b7ea64343ec8ec1b3b6cd79e514',
+      width: 468,
+      height: 60,
+    },
 
     /**
      * 偵測到廣告阻擋器時，整個網站換成「請關閉廣告阻擋器」畫面（components/AdBlockWall.vue）

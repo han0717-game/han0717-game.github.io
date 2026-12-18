@@ -131,6 +131,8 @@ useSeoMeta({
         <p v-for="(text, i) in guide.intro" :key="i">{{ text }}</p>
       </div>
 
+      <AdBanner class="guide__ad-banner" />
+
       <section v-for="section in guide.sections" :key="section.heading" class="guide__section">
         <h2>{{ section.heading }}</h2>
 
@@ -175,6 +177,8 @@ useSeoMeta({
           開始遊戲
         </a>
       </aside>
+
+      <AdNative class="guide__ad-native" />
     </article>
   </main>
 </template>
@@ -485,6 +489,15 @@ useSeoMeta({
     font-size: clamp(22px, 4vw, 28px);
     font-weight: 900;
     color: $c-text;
+  }
+
+  // ---------- 廣告：橫幅在開場段落後面，原生廣告在最下面（還沒發佈的遊戲沒有內文，不放） ----------
+  &__ad-banner {
+    margin-top: 40px;
+  }
+
+  &__ad-native {
+    margin-top: 56px;
   }
 
   &__cta {

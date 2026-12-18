@@ -113,7 +113,7 @@ export default defineNuxtConfig({
         },
       ],
       script: [{ innerHTML: MODAL_PENDING_SCRIPT }],
-      // Infolinks 廣告程式不放這裡（這裡的設定連 404 錯誤頁也會帶到，錯誤頁沒有內容不該放廣告），改由 app.vue 載入
+      // Adsterra 廣告程式不放這裡（這裡的設定連 404 錯誤頁也會帶到，錯誤頁沒有內容不該放廣告），改由 app.vue 載入
     },
   },
 

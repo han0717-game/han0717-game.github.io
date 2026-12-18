@@ -30,27 +30,27 @@ useSeoMeta({ description: 'Han Game（han0717-game.github.io）的隱私權政�
 
       <h2>廣告與 Cookie</h2>
       <p>
-        本站使用 Infolinks 刊登廣告，廣告收入用來維持本站與遊戲的免費開放。頁面文字中的部分字詞可能會被標示成廣告連結，這些連結由 Infolinks 提供，不代表本站推薦。
+        本站使用 Adsterra 刊登廣告，廣告收入用來維持本站與遊戲的免費開放。廣告會以橫幅、標示「廣告」的推薦區塊，以及浮在畫面角落的通知式訊息呈現；這些內容都由 Adsterra 提供，不是本站或遊戲的通知，也不代表本站推薦。
       </p>
       <ul>
-        <li>Infolinks 及其合作的第三方廣告供應商會使用 Cookie 等技術，依據你造訪本站或其他網站的紀錄，向你顯示廣告。</li>
+        <li>Adsterra 及其合作的第三方廣告供應商可能會使用 Cookie 等技術，依據你造訪本站或其他網站的紀錄，向你顯示廣告。</li>
         <li>
-          你可以前往
-          <a href="https://www.infolinks.com/opt-out/" target="_blank" rel="noopener">Infolinks 退出頁面</a>
-          停用 Infolinks 的個人化廣告，或前往
+          你可以在瀏覽器設定中封鎖或刪除 Cookie，或前往
           <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener">aboutads.info</a>
           停用第三方供應商用於個人化廣告的 Cookie。
         </li>
         <li>
-          想進一步了解 Infolinks 如何使用這些資料，請參考
-          <a href="https://www.infolinks.com/privacy-policy/" target="_blank" rel="noopener">Infolinks 隱私權政策</a>
+          想進一步了解 Adsterra 如何使用這些資料，請參考
+          <a href="https://adsterra.com/privacy-policy/" target="_blank" rel="noopener">Adsterra 隱私權政策</a>
+          與
+          <a href="https://adsterra.com/cookies/" target="_blank" rel="noopener">Cookie 政策</a>
           。
         </li>
       </ul>
 
       <h2>廣告阻擋偵測</h2>
       <p>
-        本站會在你的瀏覽器中檢查 Infolinks 廣告程式能否正常載入，以判斷廣告是否被阻擋；檢查時會嘗試連線至 Infolinks 的廣告伺服器。檢查結果只在你的瀏覽器中使用，本站不會記錄或保存。
+        本站會在你的瀏覽器中檢查 Adsterra 廣告程式能否正常載入，以判斷廣告是否被阻擋；檢查時會嘗試連線至 Adsterra 的廣告伺服器。檢查結果只在你的瀏覽器中使用，本站不會記錄或保存。
       </p>
 
       <h2>瀏覽器儲存空間</h2>
