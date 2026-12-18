@@ -177,8 +177,6 @@ useSeoMeta({
           開始遊戲
         </a>
       </aside>
-
-      <AdNative class="guide__ad-native" />
     </article>
   </main>
 </template>
@@ -491,13 +489,9 @@ useSeoMeta({
     color: $c-text;
   }
 
-  // ---------- 廣告：橫幅在開場段落後面，原生廣告在最下面（還沒發佈的遊戲沒有內文，不放） ----------
+  // ---------- 廣告：橫幅在開場段落後面（還沒發佈的遊戲沒有內文，不放）；原生廣告浮在畫面左下角（app.vue） ----------
   &__ad-banner {
     margin-top: 40px;
-  }
-
-  &__ad-native {
-    margin-top: 56px;
   }
 
   &__cta {

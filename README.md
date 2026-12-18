@@ -44,12 +44,17 @@ npm run typecheck  # TypeScript 型別檢查
 
 - 廣告用 [Adsterra](https://adsterra.com/)，三種廣告的 key、程式網址在 [`app/app.config.ts`](app/app.config.ts) 的 `adsterra`（都是後台「GET CODE」給的值）：
   - **Social Bar**：浮在畫面角落，由 `app.vue` 載入，只載入一次（訪客第一次進到可以放廣告的頁面時），之後在站內換頁不會拿掉。
-  - **468x60 橫幅**：`<AdBanner />`，一頁只能放一個。手機螢幕比 468px 窄時會整個等比例縮小。
-  - **Native Banner**：`<AdNative />`，一頁只能放一個（廣告程式找的是固定的 `container-{key}` 區塊）。
+  - **468x60 橫幅**：`<AdBanner />`，一頁只能放一個（目前：大廳在主打遊戲下面、攻略頁在開場段落後面）。手機螢幕比 468px 窄時會整個等比例縮小。
+  - **Native Banner**：`<AdNative />`，浮在畫面左下角（手機貼齊底部），有 × 可以收起來，換頁後再出現。放在 `app.vue`，全站只能有一個（廣告程式找的是固定的 `container-{key}` 區塊）。廣告裡要顯示幾則、怎麼排，在 Adsterra 後台設定。
+- **不要把 Adsterra 的廣告程式放進 iframe**：Adsterra 發布商條款 4.7 禁止（要先取得書面同意），框住廣告的點擊目的地頁面也屬於條款 6 的灌量行為，會被停權、扣款。
 - 廣告預設**不放**，頁面要寫 `definePageMeta({ ads: true })`，Social Bar 才會載入、`AdBanner` / `AdNative` 才會出現（目前：大廳首頁、遊戲攻略頁）。沒有原創內容的頁面（隱私權政策、關於、錯誤頁）不要開。
 - 廣告程式被擋（載入失敗）時，`AdBanner` / `AdNative` 整塊拿掉，不留空白。
 - 遊戲本體（`/trueHobo/1/` 等）整個畫在 canvas 上，沒有文字內容，**不要放廣告**。
-- 「請關閉廣告阻擋器」鎖定畫面由 `app/app.config.ts` 的 `adsterra.adBlockWall` 控制，目前關閉（原因寫在設定旁）。
+- 「請關閉廣告阻擋器」鎖定畫面由 `app/app.config.ts` 的 `adsterra.adBlockWall` 控制，目前**開啟**：
+  - 偵測方式：Social Bar 的網址連不上，或看起來像廣告的小區塊被藏起來，任一種就鎖（[`AdBlockWall.vue`](app/components/AdBlockWall.vue)）。**Adsterra 換了 Social Bar 網址時一定要更新 `app.config.ts`**，舊網址失效（連不上）會讓所有人都被鎖住。
+  - 搜尋引擎爬蟲不偵測，不然搜尋結果只會收錄到鎖定畫面。
+  - 鎖住時網站內容整個拿掉，在 F12 刪掉鎖定畫面也看不到內容；停用 JavaScript 時用 `<noscript>` 把內容藏起來（`app.vue`）。隱私權政策頁永遠不鎖。
+  - 只是讓一般人繞不過去，擋不了會寫程式的人（例如用擋廣告規則擋掉本站的 JS、改瀏覽器裡的程式），遊戲本體的網址（`/trueHobo/1/` 等）直接開也不受影響。
 - `/sitemap.xml` 在 `npm run generate` 時依 `games.json` 自動產生；新增其他頁面時，記得加進 `server/routes/sitemap.xml.ts` 的 `PAGES`。
 - `public/google8f7089ee30b132b0.html` 是 Google Search Console 的網站擁有權驗證檔，**不能刪**，刪了就會失去驗證。
 

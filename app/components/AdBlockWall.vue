@@ -1,9 +1,14 @@
 <script setup lang="ts">
 /**
  * 廣告被擋時，整個網站換成「請關閉廣告阻擋器」畫面（不能關閉，只能重新整理）
- * - 頁面一開就試著連一次 Adsterra 廣告程式（Social Bar）的網址，連不上（被擋）才鎖住。
- *   網路慢只是還沒載完的話，連得上，不會誤鎖；離線也不會鎖
- * - 鎖住時：背後的網站內容設成 inert（點不到、Tab 不到），頁面不能捲動，遊戲介紹視窗也不會打開
+ * - 頁面一開就用兩種方法檢查，任一種判定被擋就鎖住：
+ *   1. 試著連一次 Adsterra 廣告程式（Social Bar）的網址，連不上＝被擋（離線不算；網路慢只是還沒載完，連得上，不會誤鎖）
+ *   2. 放一個看起來像廣告的小區塊，被藏起來＝有開廣告阻擋器（Adsterra 會換網址躲過擋廣告名單，只靠 1 會漏掉）
+ * - 搜尋引擎爬蟲、網頁檢測工具不檢查（說明見 app.config.ts 的 adsterra.adBlockWall）
+ * - 鎖住時網站內容整個拿掉（app.vue），不只是蓋住：在 F12 開發者工具把這個畫面刪掉，後面也是空的
+ *   在 F12 停用 JavaScript 的話不會檢查，這時由 app.vue 的 <noscript> 把網站內容藏起來
+ * - 直接開 /?{id} 進來時：遊戲介紹視窗照常馬上打開，不等檢查結果；判定被擋才關掉視窗、拿掉載入畫面，換成這個畫面
+ *   按「重新整理」網址不變，關掉廣告阻擋器後重新整理，視窗一樣會直接打開
  * - class 名稱刻意不用 ad / adblock 等字眼，避免被廣告阻擋器的過濾規則直接把這個畫面藏起來
  * - 文字直接改下面 <template> 裡的內容
  */
@@ -15,7 +20,14 @@ const locked = useSiteLocked()
 const host = ref('')
 const reloadBtn = ref<HTMLButtonElement | null>(null)
 
-async function isAdBlocked(): Promise<boolean> {
+/** 搜尋引擎爬蟲（Googlebot、bingbot…）、Google 網址審查工具、PageSpeed（Lighthouse）、無頭瀏覽器 */
+const CRAWLER_UA = /bot|crawl|spider|slurp|inspectiontool|lighthouse|headless/i
+
+/** 廣告阻擋器常用的「藏廣告」規則會藏掉的 class（任一個中就會被藏） */
+const BAIT_CLASS = 'adsbox ad-banner ad-placeholder pub_300x250 pub_728x90 text-ad textAd text_ads banner-ads sponsored-ad'
+
+/** 1. 廣告程式的網址連不上 */
+async function isAdServerBlocked(): Promise<boolean> {
   try {
     await fetch(adsterra.socialBar.src, { method: 'HEAD', mode: 'no-cors', cache: 'no-store' })
     return false
@@ -23,6 +35,23 @@ async function isAdBlocked(): Promise<boolean> {
     // 沒網路也會連不上，那不算被擋
     return navigator.onLine
   }
+}
+
+/** 2. 看起來像廣告的小區塊被藏起來（或被拿掉） */
+async function isBaitHidden(): Promise<boolean> {
+  const bait = document.createElement('div')
+  bait.className = BAIT_CLASS
+  bait.setAttribute('aria-hidden', 'true')
+  bait.style.cssText = 'position:absolute;top:-9999px;left:-9999px;width:1px;height:1px;'
+  bait.innerHTML = '&nbsp;'
+  document.body.appendChild(bait)
+  // 廣告阻擋器發現新區塊、套上隱藏規則要一點時間
+  await new Promise((resolve) => setTimeout(resolve, 300))
+  const style = getComputedStyle(bait)
+  const hidden =
+    !bait.isConnected || bait.offsetHeight === 0 || style.display === 'none' || style.visibility === 'hidden'
+  bait.remove()
+  return hidden
 }
 
 function reload() {
@@ -33,15 +62,18 @@ function reload() {
 watch(locked, async (on) => {
   document.documentElement.classList.toggle('is-gated', on)
   if (!on) return
+  // 直接開 /?{id} 進來、視窗還沒打開前的載入畫面（暗色背景 + 轉圈圈，見 nuxt.config.ts 的 MODAL_PENDING_SCRIPT）會蓋在這個畫面上，拿掉
+  document.documentElement.classList.remove('is-modal-pending')
   await nextTick()
   reloadBtn.value?.focus()
 })
 
 onMounted(async () => {
   // app.config.ts 的 adsterra.adBlockWall 關閉時完全不偵測（說明見該設定）
-  if (!adsterra.adBlockWall) return
+  if (!adsterra.adBlockWall || CRAWLER_UA.test(navigator.userAgent)) return
   host.value = window.location.hostname
-  if (await isAdBlocked()) blocked.value = true
+  const results = await Promise.all([isAdServerBlocked(), isBaitHidden()])
+  if (results.some(Boolean)) blocked.value = true
 })
 </script>
 

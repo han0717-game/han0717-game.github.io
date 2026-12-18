@@ -1,17 +1,26 @@
 <script setup lang="ts">
 /**
  * Adsterra 原生廣告 Native Banner（設定在 app.config.ts 的 adsterra.nativeBanner）
+ * 浮在畫面左下角（手機貼齊底部），捲動時跟著畫面；放在 app.vue，全站共用一個
  * - 只在可以放廣告的頁面出現（composables/useAds.ts）
- * - 廣告程式會把廣告放進 id="container-{key}" 的區塊，所以一頁只能放一個
- * - 每次出現都重新放一次廣告程式（在站內換頁時，舊頁面的廣告區塊會跟著頁面一起拿掉）
- * - 「廣告」標籤等廣告真的放進來才顯示；廣告程式載入失敗（被廣告阻擋器擋掉）時整塊拿掉
+ * - 廣告程式會把廣告放進 id="container-{key}" 的區塊，所以全站只能放一個
+ * - 廣告真的放進來之前整塊看不到（不會出現只有 × 的空框）；廣告程式載入失敗（被廣告阻擋器擋掉）時整塊拿掉
+ * - 訪客按 × 收起來，換頁或重新整理後再出現（重新出現時會重新載入一次廣告）
+ * - 廣告裡要顯示幾則、怎麼排，在 Adsterra 後台的 Native Banner 設定；這裡只管外框的位置和寬度
  */
 const { adsterra } = useAppConfig()
 const { key, src } = adsterra.nativeBanner
 
 const allowed = useAdsAllowed()
 const failed = ref(false)
+const closed = ref(false)
 const box = useTemplateRef<HTMLElement>('box')
+
+const route = useRoute()
+watch(
+  () => route.path,
+  () => (closed.value = false),
+)
 
 watch(box, (el) => {
   if (!el) return
@@ -22,28 +31,83 @@ watch(box, (el) => {
 </script>
 
 <template>
-  <aside v-if="allowed && !failed" ref="box" class="ad-native" aria-label="廣告">
-    <span class="ad-native__label" aria-hidden="true">廣告</span>
+  <aside v-if="allowed && !failed && !closed" ref="box" class="ad-native" aria-label="廣告">
+    <div class="ad-native__bar">
+      <span class="ad-native__label" aria-hidden="true">廣告</span>
+      <button type="button" class="ad-native__close" aria-label="關閉廣告" @click="closed = true">
+        <AppIcon name="close" :size="14" />
+      </button>
+    </div>
     <div :id="`container-${key}`" class="ad-native__body" />
   </aside>
 </template>
 
 <style scoped lang="scss">
 .ad-native {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
+  position: fixed;
+  left: 16px;
+  bottom: calc(16px + env(safe-area-inset-bottom));
+  z-index: 900; // 在頂欄、頁面內容上面；遊戲介紹視窗、載入畫面、鎖定畫面（1000）都會蓋過它
+  width: 300px;
+  padding: 6px 8px 8px;
+  border: 1px solid $c-border-strong;
+  border-radius: $radius-md;
+  background: $c-surface-1;
+  box-shadow: 0 20px 50px -12px rgba(0, 0, 0, 0.85);
+  // 廣告還沒放進來前看不到也點不到（用 visibility 不用 display:none：廣告程式才量得到寬度、排得出版面）
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.3s;
+
+  &:has(.ad-native__body > *) {
+    visibility: visible;
+    opacity: 1;
+  }
+
+  // 手機：貼齊畫面底部、左右滿版
+  @include down(md) {
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: auto;
+    padding-bottom: calc(8px + env(safe-area-inset-bottom));
+    border-width: 1px 0 0;
+    border-radius: $radius-md $radius-md 0 0;
+  }
+
+  &__bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 4px;
+  }
 
   &__label {
-    display: none;
-    align-self: center;
     font-size: 11px;
     letter-spacing: 0.1em;
     color: $c-text-dim;
   }
 
-  &:has(.ad-native__body > *) &__label {
-    display: block;
+  &__close {
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    margin-right: -4px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: $c-text-muted;
+    transition:
+      color 0.2s,
+      background-color 0.2s;
+    @include focus-ring;
+
+    @include hover {
+      color: $c-text;
+      background: $c-surface-3;
+    }
   }
 }
 </style>

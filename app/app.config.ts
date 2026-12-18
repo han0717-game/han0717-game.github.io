@@ -20,9 +20,9 @@ export default defineAppConfig({
 
     /**
      * 偵測到廣告阻擋器時，整個網站換成「請關閉廣告阻擋器」畫面（components/AdBlockWall.vue）
-     * 先關閉：Google 等搜尋引擎的爬蟲常常不載入廣告程式，這時會被誤判成「有開廣告阻擋器」，
-     * 搜尋引擎看到的就是這個提示畫面而不是網站內容，攻略頁就收錄不到
+     * Google 等搜尋引擎的爬蟲常常不載入廣告程式，會被誤判成「有開廣告阻擋器」，所以爬蟲一律不偵測，
+     * 不然搜尋引擎看到的就是這個提示畫面而不是網站內容，攻略頁就收錄不到
      */
-    adBlockWall: false,
+    adBlockWall: true,
   },
 })

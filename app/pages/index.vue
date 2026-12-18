@@ -58,6 +58,8 @@ function resetFilter() {
 
     <HeroFeatured v-if="pinned" :game="pinned" :category-name="categoryName(pinned.category)" />
 
+    <AdBanner class="lobby-ad lobby-ad--banner" />
+
     <section id="games" class="games" :class="{ 'no-hero': !pinned }" aria-labelledby="games-title">
       <header class="games__head">
         <h2 id="games-title" class="games__title">
@@ -95,8 +97,6 @@ function resetFilter() {
       </div>
     </section>
 
-    <AdBanner class="lobby-ad lobby-ad--banner" />
-
     <section class="intro" aria-labelledby="intro-title">
       <div class="intro__text">
         <h2 id="intro-title" class="intro__title">關於這裡</h2>
@@ -124,8 +124,6 @@ function resetFilter() {
         </ul>
       </div>
     </section>
-
-    <AdNative class="lobby-ad lobby-ad--native" />
 
     <!-- 靜態網站預先產生的 HTML 沒有網址參數，所以視窗只在瀏覽器端顯示（ClientOnly），避免 hydration 不一致 -->
     <ClientOnly>
@@ -249,16 +247,12 @@ function resetFilter() {
   }
 }
 
-// ---------- 廣告：橫幅在遊戲列表下面，原生廣告在最下面 ----------
+// ---------- 廣告：橫幅在主打遊戲下面（上方間距由主打區塊的下邊距提供）；原生廣告浮在畫面左下角（app.vue） ----------
 .lobby-ad {
   @include container;
 
   &--banner {
-    margin-top: 56px;
-  }
-
-  &--native {
-    margin-top: 64px;
+    margin-bottom: 48px;
   }
 }
 

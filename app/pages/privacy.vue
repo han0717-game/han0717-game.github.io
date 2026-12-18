@@ -1,6 +1,6 @@
 <script setup lang="ts">
 /** 隱私權政策（放廣告的網站要說明廣告 Cookie 的使用方式；開著廣告阻擋器也看得到，見 composables/useAdBlocked.ts） */
-const UPDATED_AT = '2026 年 12 月 8 日'
+const UPDATED_AT = '2026 年 12 月 18 日'
 const CONTACT_URL = 'https://github.com/han0717-game/han0717-game.github.io/issues'
 
 useHead({
@@ -50,7 +50,7 @@ useSeoMeta({ description: 'Han Game（han0717-game.github.io）的隱私權政�
 
       <h2>廣告阻擋偵測</h2>
       <p>
-        本站會在你的瀏覽器中檢查 Adsterra 廣告程式能否正常載入，以判斷廣告是否被阻擋；檢查時會嘗試連線至 Adsterra 的廣告伺服器。檢查結果只在你的瀏覽器中使用，本站不會記錄或保存。
+        本站會在你的瀏覽器中檢查 Adsterra 廣告程式能否正常載入、廣告區塊是否被隱藏，以判斷是否使用廣告阻擋器；檢查時會嘗試連線至 Adsterra 的廣告伺服器。偵測到廣告阻擋器時，除本頁外的網站內容將無法瀏覽，關閉廣告阻擋器並重新整理後即可恢復。檢查結果只在你的瀏覽器中使用，本站不會記錄或保存。
       </p>
 
       <h2>瀏覽器儲存空間</h2>
