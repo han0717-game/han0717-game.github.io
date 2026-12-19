@@ -26,6 +26,11 @@ export interface Game {
    * 不要用遊戲名稱：id 會出現在網址上（/?{id}、/games/{id}/），用名稱容易被猜到遊戲放在哪個資料夾
    */
   id: string
+  /**
+   * 顯示排序（1、2…，數字越小排越前面）
+   * 沒填（或數字相同）時，可以玩的（live）排前面，其餘維持 games.json 裡的順序
+   */
+  order?: number
   /** 主標題 */
   title: string
   /** 副標題 */

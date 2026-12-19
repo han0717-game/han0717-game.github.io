@@ -1,9 +1,10 @@
 import rawData from '~/data/games.json'
+import { sortGames } from '~/data/publicGameData'
 import type { Game, GameCategory, GameData } from '~/types/game'
 
 /**
  * JSON 匯入後的型別由 TS 推斷，這裡明確轉成 GameData，確保欄位符合 types/game.ts
- * 拿到的已經是處理過的資料（nuxt.config.ts 的 vite 外掛）：沒有 hidden 的遊戲，coming-soon 的 url 是空字串
+ * 拿到的已經是處理過的資料（nuxt.config.ts 的 vite 外掛）：沒有 hidden 的遊戲，coming-soon 的 url 是空字串，並依 order 排好順序
  */
 const data = rawData as GameData
 
@@ -11,7 +12,7 @@ const data = rawData as GameData
 export const ALL_CATEGORY = 'all'
 
 export function useGames() {
-  const games: readonly Game[] = data.games
+  const games: readonly Game[] = sortGames(data.games)
   const categories: readonly GameCategory[] = data.categories
 
   /** 最上方主打區：第一個置頂（pinned）的（即將推出的也可以）；都沒置頂就用第一款可以玩的 */
@@ -32,7 +33,7 @@ export function useGames() {
   const activeCategory = ref<string>(ALL_CATEGORY)
   const keyword = ref('')
 
-  /** 依分類 + 關鍵字篩選；可以玩的排前面，其餘維持 JSON 的順序 */
+  /** 依分類 + 關鍵字篩選（順序已依 order 排好） */
   const filteredGames = computed<Game[]>(() => {
     const q = keyword.value.trim().toLowerCase()
     return games
@@ -43,7 +44,6 @@ export function useGames() {
           .filter(Boolean)
           .some((text) => text!.toLowerCase().includes(q))
       })
-      .sort((a, b) => Number(b.status === 'live') - Number(a.status === 'live'))
   })
 
   return {

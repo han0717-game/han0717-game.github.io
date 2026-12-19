@@ -1,7 +1,7 @@
 <script setup lang="ts">
 /**
  * Adsterra 原生廣告 Native Banner（設定在 app.config.ts 的 adsterra.nativeBanner）
- * - 電腦：浮在畫面左下角，捲動時跟著畫面
+ * - 電腦：固定在畫面底部（滿版寬、高 15dvh），捲動時跟著畫面
  * - 手機：不浮動，排在頁面內容和頁尾之間（廣告有好幾則大圖，浮動會蓋住大半個畫面；手機固定在畫面底部的是 AdBanner）
  * - 放在 app.vue，全站共用一個
  * - 只在可以放廣告的頁面出現（composables/useAds.ts）
@@ -46,16 +46,10 @@ watch(box, (el) => {
 
 <style scoped lang="scss">
 .ad-native {
-  position: fixed;
-  left: 16px;
-  bottom: calc(16px + env(safe-area-inset-bottom));
-  z-index: 900; // 在頂欄、頁面內容上面；遊戲介紹視窗、載入畫面、鎖定畫面（1000）都會蓋過它
-  width: 300px;
   padding: 6px 8px 8px;
   border: 1px solid $c-border-strong;
   border-radius: $radius-md;
   background: $c-surface-1;
-  box-shadow: 0 20px 50px -12px rgba(0, 0, 0, 0.85);
   // 廣告還沒放進來前看不到也點不到（用 visibility 不用 display:none：廣告程式才量得到寬度、排得出版面）
   visibility: hidden;
   opacity: 0;
@@ -66,12 +60,20 @@ watch(box, (el) => {
     opacity: 1;
   }
 
+  // 電腦：固定在畫面底部、左右滿版
+  @include up(md) {
+    position: fixed;
+    left: 0;
+    bottom: 0;
+    z-index: 900; // 在頂欄、頁面內容上面；遊戲介紹視窗、載入畫面、鎖定畫面（1000）都會蓋過它
+    width: 100%;
+    height: 15dvh;
+    box-shadow: 0 20px 50px -12px rgba(0, 0, 0, 0.85);
+  }
+
   // 手機：不浮動，跟著頁面排在內容和頁尾之間（app.vue 裡放在 AppFooter 前面），左右留跟內容一樣的邊距
   @include down(md) {
-    position: static;
-    width: auto;
     margin: 48px $gutter 0;
-    box-shadow: none;
 
     // 廣告還沒放進來（或沒有廣告可放）時收成 0 高度，不在頁面上留一塊空白；寬度照樣有，廣告程式排得出版面
     &:not(:has(.ad-native__body > *)) {

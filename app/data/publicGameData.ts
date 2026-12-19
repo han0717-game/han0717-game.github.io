@@ -1,4 +1,17 @@
-import type { GameData } from '../types/game'
+import type { Game, GameData } from '../types/game'
+
+/**
+ * 依 order 排序遊戲（數字越小排越前面）
+ * 沒填 order（或數字相同）時，可以玩的（live）排前面，其餘維持 games.json 裡的順序
+ */
+export function sortGames(games: readonly Game[]): Game[] {
+  return [...games].sort((a, b) => {
+    const oa = a.order ?? Number.POSITIVE_INFINITY
+    const ob = b.order ?? Number.POSITIVE_INFINITY
+    if (oa !== ob) return oa - ob
+    return Number(b.status === 'live') - Number(a.status === 'live')
+  })
+}
 
 /**
  * games.json 裡「可以給玩家看到」的部分
@@ -13,8 +26,7 @@ import type { GameData } from '../types/game'
 export function toPublicGameData(data: GameData): GameData {
   return {
     categories: data.categories,
-    games: data.games
-      .filter((g) => g.status !== 'hidden')
+    games: sortGames(data.games.filter((g) => g.status !== 'hidden'))
       // games.json 本身不動，只有給瀏覽器的這份換成空攻略：JS 裡找不到攻略內容，攻略頁和連結照常產生
       .map((g) => (g.status === 'live' ? g : { ...g, url: '', guide: { intro: [], sections: [] } })),
   }
