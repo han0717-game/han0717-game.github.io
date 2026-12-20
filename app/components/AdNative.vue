@@ -66,8 +66,8 @@ watch(box, (el) => {
     left: 0;
     bottom: 0;
     z-index: 900; // 在頂欄、頁面內容上面；遊戲介紹視窗、載入畫面、鎖定畫面（1000）都會蓋過它
-    width: 100%;
-    height: 15dvh;
+    width: 330px;
+    height: 180px;
     box-shadow: 0 20px 50px -12px rgba(0, 0, 0, 0.85);
   }
 
